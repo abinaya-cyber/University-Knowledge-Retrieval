@@ -1,0 +1,49 @@
+backend/venv/
+backend/data/
+backend/pip.empty.ini
+__pycache__/
+*.py[cod]
+*.pyc
+node_modules/
+frontend/dist/
+frontend/.tmp-shots/
+.env
+*.db
+*.db-shm
+*.db-wal
+
+# vectorstore
+data/vectorstore/
+
+# PDFs / docs at root (keep only in data/)
+*.pdf
+*.pptx
+*.ppt
+*.docx
+*.tex
+*.log
+
+# Generated output folders
+output_slides_png/
+template_slides_png/
+preview_pages/
+extracted_assets/
+extracted_template.*
+images/
+ingest_log.txt
+generate_*.py
+create_report_file.py
+
+# Temp / misc
+*.jpeg
+*.jpg
+*.JPG
+*.png
+slide1_pic.png
+test_preamble.*
+main.tex
+frontend/src/*.pdf
+"frontend/src/Invoice*"
+"frontend/src/WhatsApp*"
+"frontend/src/Arrays*"
+"frontend/src/overleaf*"

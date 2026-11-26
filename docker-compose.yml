@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - LLM_MODEL=llama3.2:3b
+      - EMBED_MODEL=nomic-embed-text
+      - VECTORSTORE_DIR=/data/vectorstore
+      - UPLOADS_DIR=/data/uploads
+      - DATABASE_URL=sqlite:////data/app.db
+      - JWT_SECRET=prototype-dev-secret-change-me
+    volumes:
+      - backend_data:/data
+    depends_on:
+      - ollama
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  ollama_data:
+  backend_data:
